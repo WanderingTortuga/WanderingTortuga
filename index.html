@@ -8,20 +8,23 @@
 <meta name="description" content="Hand-gathered stones from a wandering life across the American West. Raw specimens, cabochons, handcrafted pieces, and custom pet memorial stones.">
 <meta property="og:title" content="Wandering Tortuga Studio">
 <meta property="og:description" content="Hand-gathered stones from a wandering life across the American West. Raw specimens, cabochons, handcrafted pieces, and custom pet memorial stones.">
-<meta property="og:image" content="images/WT-0001.jpg">
+<meta property="og:image" content="images/WT-0001/1.jpg">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://wanderingtortuga.github.io/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header>
-  <h1>Wandering Tortuga Studio</h1>
-  <p>Hand-gathered stones from a wandering life across the American West. A growing collection of raw specimens, cabochons, and handcrafted pieces.</p>
+<header class="site-header grain">
+  <h1><a class="wordmark" href="index.html">Wandering <em>Tortuga</em> Studio</a></h1>
+  <p class="tagline">Hand-gathered stones from a wandering life across the American West.</p>
 </header>
 
-<nav>
-  <a href="index.html">Home</a>
+<nav class="site-nav">
+  <a href="index.html" class="active">Home</a>
   <a href="stones.html">Raw Stones</a>
   <a href="cabochons.html">Cabochons</a>
   <a href="jewelry.html">Jewelry</a>
@@ -31,46 +34,84 @@
 </nav>
 
 <main>
+<section class="hero grain">
+  <div class="hero-photo"><img src="images/WT-0001/1.jpg" alt="" loading="eager"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Field-collected, one at a time</span>
+    <h2>Every stone was found before it was sold.</h2>
+    <p>Raw specimens, cut cabochons, and custom pet memorials &mdash; gathered and shaped by hand, one trip at a time.</p>
+  </div>
+</section>
   <div class="container">
+<section class="grid">
+  <div class="card">
+    <a class="card-link" href="stones.html" aria-label="View Raw Stones"></a>
+    <div class="card-photo"><img src="images/WT-0001/1.jpg" alt="Raw Stones" loading="lazy"></div>
+    <div class="card-body">
+      <h3>Raw Stones</h3>
+      <p class="location">Natural specimens picked up along the way.</p>
+      <span class="button secondary" style="pointer-events:none;">View Collection</span>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-link" href="cabochons.html" aria-label="View Cabochons"></a>
+    
+    <div class="card-body">
+      <h3>Cabochons</h3>
+      <p class="location">Cut and polished by hand. First pieces coming soon.</p>
+      <span class="button secondary" style="pointer-events:none;">View Collection</span>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-link" href="jewelry.html" aria-label="View Jewelry"></a>
+    
+    <div class="card-body">
+      <h3>Jewelry</h3>
+      <p class="location">Stone set in simple metalwork. In progress.</p>
+      <span class="button secondary" style="pointer-events:none;">View Collection</span>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-link" href="memorials.html" aria-label="View Memorials"></a>
+    <div class="card-photo"><img src="images/queso.jpg" alt="Pet memorial stone" loading="lazy"></div>
+    <div class="card-body">
+      <h3>Pet Memorials</h3>
+      <p class="location">A lasting piece made from stone, for a companion who mattered.</p>
+      <span class="button secondary" style="pointer-events:none;">Learn More</span>
+    </div>
+  </div>
+</section>
 
-    <section class="hero">
-      <h2>Explore the Collection</h2>
-      <p>Each piece is personally gathered, studied, and shaped by hand. Browse the collection below.</p>
-    </section>
+<section class="details" style="margin-top:60px;">
+  <span class="eyebrow">Recently Added</span>
+  <h2>New to the Collection</h2>
+</section>
+<section class="grid" style="margin-top:26px;">
+<div class="card ">
+  <a class="card-link" href="specimens/WT-0001.html" aria-label="View Rainbow Mahogany Obsidian"></a>
+  <div class="card-photo">
+    <img src="images/WT-0001/1.jpg" alt="Rainbow Mahogany Obsidian" loading="lazy">
+    
+  </div>
+  <div class="card-body">
+    <h3>Rainbow Mahogany Obsidian</h3>
+    <p class="location">California</p>
+    <div class="tag">WT-0001 &middot; <span class="price">Inquire</span></div>
+  </div>
+</div>
+</section>
 
-    <section class="grid">
-      <div class="card">
-        <h2>Raw Stones</h2>
-        <p>Natural specimens collected during travels across the West.</p>
-        <a class="button" href="stones.html">View Collection</a>
-      </div>
-      <div class="card">
-        <h2>Cabochons</h2>
-        <p>Hand-cut stones created through the lapidary process.</p>
-        <a class="button" href="cabochons.html">View Collection</a>
-      </div>
-      <div class="card">
-        <h2>Jewelry</h2>
-        <p>Future handmade copper and stone pieces.</p>
-        <a class="button" href="jewelry.html">View Collection</a>
-      </div>
-      <div class="card">
-        <h2>Pet Memorials</h2>
-        <p>Custom memorial stones made to order for a lost companion.</p>
-        <a class="button" href="memorials.html">Learn More</a>
-      </div>
-    </section>
-
-    <section class="details">
-      <h2>The Journey</h2>
-      <p>Wandering Tortuga Studio began with a love of exploration, geology, and the stories hidden inside the landscapes of the West. Each stone carries a connection to the place where it was found.</p>
-    </section>
-
+<section class="details">
+  <h2>Every Piece Has a Trip Behind It</h2>
+  <p>Nothing here was bought wholesale. Each stone was found on the road, in a specific place, usually the hard way — and that's part of what you're getting when you take one home.</p>
+  <a class="button secondary" href="about.html">Read the Story</a>
+</section>
   </div>
 </main>
 
-<footer>
-  © Wandering Tortuga Studio
+<footer class="site-footer">
+  <p>&copy; Wandering Tortuga Studio</p>
+  <p class="footer-links"><a href="sold.html">Sold Pieces</a> &middot; <a href="mailto:wanderingtortugastudio@gmail.com">Email</a></p>
 </footer>
 
 </body>

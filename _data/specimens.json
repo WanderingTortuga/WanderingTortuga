@@ -1,0 +1,43 @@
+{
+  "categories": {
+    "stones": {
+      "label": "Raw Stones",
+      "file": "stones.html",
+      "h1": "Raw Stones",
+      "tagline": "Natural specimens gathered from landscapes across the American West.",
+      "description": "Field-collected specimens, shown as they were found — cleaned, not cut."
+    },
+    "cabochons": {
+      "label": "Cabochons",
+      "file": "cabochons.html",
+      "h1": "Cabochons",
+      "tagline": "Hand-shaped stones, cut and polished from what was gathered in the field.",
+      "description": "Every cabochon starts as raw material collected by hand, then shaped and polished one piece at a time."
+    },
+    "jewelry": {
+      "label": "Jewelry",
+      "file": "jewelry.html",
+      "h1": "Jewelry",
+      "tagline": "Handmade pieces pairing natural stone with simple metalwork.",
+      "description": "A growing collection built alongside the process of learning lapidary and metalsmithing."
+    }
+  },
+  "specimens": [
+    {
+      "id": "WT-0001",
+      "name": "Rainbow Mahogany Obsidian",
+      "category": "stones",
+      "location": "California",
+      "price": null,
+      "status": "available",
+      "size": null,
+      "weight": null,
+      "description": [
+        "Deep black obsidian capped in mahogany red, with a flash of green-blue sheen visible where the light catches it right.",
+        "Collected by hand in the California desert."
+      ],
+      "images": ["1.jpg"],
+      "date_added": "2026-08-22"
+    }
+  ]
+}

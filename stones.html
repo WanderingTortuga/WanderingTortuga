@@ -5,24 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Raw Stones | Wandering Tortuga Studio</title>
-<meta name="description" content="A catalog of personally collected raw stone specimens gathered from landscapes across the American West.">
+<meta name="description" content="Natural specimens gathered from landscapes across the American West.">
 <meta property="og:title" content="Raw Stones | Wandering Tortuga Studio">
-<meta property="og:description" content="A catalog of personally collected raw stone specimens gathered from landscapes across the American West.">
-<meta property="og:image" content="images/WT-0001.jpg">
+<meta property="og:description" content="Natural specimens gathered from landscapes across the American West.">
+<meta property="og:image" content="images/WT-0001/1.jpg">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://wanderingtortuga.github.io/stones.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header>
+<header class="site-header grain">
   <h1>Raw Stones</h1>
-  <p>Natural specimens gathered from landscapes across the American West.</p>
+  <p class="tagline">Natural specimens gathered from landscapes across the American West.</p>
 </header>
 
-<nav>
+<nav class="site-nav">
   <a href="index.html">Home</a>
-  <a href="stones.html">Raw Stones</a>
+  <a href="stones.html" class="active">Raw Stones</a>
   <a href="cabochons.html">Cabochons</a>
   <a href="jewelry.html">Jewelry</a>
   <a href="memorials.html">Memorials</a>
@@ -32,29 +35,31 @@
 
 <main>
   <div class="container">
+<section class="details">
+  <h2>Raw Stones Collection</h2>
+  <p>Field-collected specimens, shown as they were found — cleaned, not cut.</p>
+</section>
 
-    <section class="details">
-      <h2>Raw Stone Collection</h2>
-      <p>A catalog of personally collected natural specimens.</p>
-    </section>
-
-    <section class="grid">
-      <div class="card">
-        <a href="specimens/WT-0001.html">
-          <img src="images/WT-0001.jpg" alt="Rainbow Mahogany Obsidian">
-        </a>
-        <h2>Rainbow Mahogany Obsidian</h2>
-        <p>Catalog No. WT-0001</p>
-        <p>California</p>
-        <a class="button" href="specimens/WT-0001.html">View Specimen</a>
-      </div>
-    </section>
-
+<section class="grid">
+<div class="card ">
+  <a class="card-link" href="specimens/WT-0001.html" aria-label="View Rainbow Mahogany Obsidian"></a>
+  <div class="card-photo">
+    <img src="images/WT-0001/1.jpg" alt="Rainbow Mahogany Obsidian" loading="lazy">
+    
+  </div>
+  <div class="card-body">
+    <h3>Rainbow Mahogany Obsidian</h3>
+    <p class="location">California</p>
+    <div class="tag">WT-0001 &middot; <span class="price">Inquire</span></div>
+  </div>
+</div>
+</section>
   </div>
 </main>
 
-<footer>
-  © Wandering Tortuga Studio
+<footer class="site-footer">
+  <p>&copy; Wandering Tortuga Studio</p>
+  <p class="footer-links"><a href="sold.html">Sold Pieces</a> &middot; <a href="mailto:wanderingtortugastudio@gmail.com">Email</a></p>
 </footer>
 
 </body>
