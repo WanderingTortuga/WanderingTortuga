@@ -41,7 +41,7 @@ CONTENT_DIR = os.path.join(ROOT_DIR, "_content")
 SITE_NAME = "Wandering Tortuga Studio"
 BASE_URL = "https://wanderingtortuga.github.io"
 EMAIL = "wanderingtortugastudio@gmail.com"
-DEFAULT_DESCRIPTION = ("Hand-gathered stones from a wandering life across the American West. "
+DEFAULT_DESCRIPTION = ("Stones collected by hand across the American West. "
                         "Raw specimens, cabochons, handcrafted pieces, and custom pet memorial stones.")
 
 NAV_ITEMS = [
@@ -57,9 +57,8 @@ NAV_ITEMS = [
 FONTS_LINK = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-    '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;'
-    '0,9..144,600;0,9..144,700;1,9..144,500&family=Archivo:wght@400;500;600;700&'
-    'family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">'
+    '<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;'
+    '9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">'
 )
 
 
@@ -101,10 +100,10 @@ def render_head(root, title, description, og_image, canonical):
 
 def render_header(root, page_title, tagline, home=False):
     if home:
-        heading = f'<h1><a class="wordmark" href="{root}index.html">Wandering <em>Tortuga</em> Studio</a></h1>'
+        heading = f'<h1><a class="wordmark" href="{root}index.html">Wandering Tortuga Studio</a></h1>'
     else:
         heading = f'<h1>{esc(page_title)}</h1>'
-    return f'''<header class="site-header grain">
+    return f'''<header class="site-header">
   {heading}
   <p class="tagline">{esc(tagline)}</p>
 </header>'''
@@ -185,14 +184,13 @@ def specimen_image_path(root, spec, filename):
 def render_card(root, spec, categories):
     status = spec.get("status", "available")
     status_class = f"is-{status}" if status in ("sold", "hold") else ""
-    sold_stamp = '<div class="sold-stamp">Sold</div>' if status == "sold" else ""
 
     if status == "sold":
-        tag_value = '<span class="status-sold">Sold</span>'
+        price_html = '<p class="price status-sold">Sold</p>'
     elif status == "hold":
-        tag_value = '<span class="status-hold">On Hold</span>'
+        price_html = '<p class="price status-hold">On Hold</p>'
     else:
-        tag_value = f'<span class="price">{esc(price_label(spec))}</span>'
+        price_html = f'<p class="price">{esc(price_label(spec))}</p>'
 
     img = specimen_image_path(root, spec, spec["images"][0])
     detail_href = f"{root}specimens/{spec['id']}.html"
@@ -201,12 +199,11 @@ def render_card(root, spec, categories):
   <a class="card-link" href="{detail_href}" aria-label="View {esc(spec['name'])}"></a>
   <div class="card-photo">
     <img src="{img}" alt="{esc(spec['name'])}" loading="lazy">
-    {sold_stamp}
   </div>
   <div class="card-body">
     <h3>{esc(spec['name'])}</h3>
     <p class="location">{esc(spec['location'])}</p>
-    <div class="tag">{esc(spec['id'])} &middot; {tag_value}</div>
+    {price_html}
   </div>
 </div>'''
 
@@ -311,8 +308,7 @@ def build_specimen_pages(data):
                 )
             thumbs_html = f'<div class="thumb-strip">\n' + "\n".join(buttons) + "\n</div>"
 
-        rows = [render_tag_row("Catalog No.", esc(spec["id"]))]
-        rows.append(render_tag_row("Location", esc(spec["location"])))
+        rows = [render_tag_row("Location", esc(spec["location"]))]
         if spec.get("size"):
             rows.append(render_tag_row("Size", esc(spec["size"])))
         if spec.get("weight"):
@@ -369,12 +365,12 @@ def build_specimen_pages(data):
 
         html_out = page(
             root=root, active_file=cat["file"],
-            title=f"{spec['id']} \u2014 {spec['name']} | {SITE_NAME}",
-            description=f"{spec['name']}, catalog no. {spec['id']}, collected in {spec['location']}. "
+            title=f"{spec['name']} | {SITE_NAME}",
+            description=f"{spec['name']}, collected in {spec['location']}. "
                          f"Hand-gathered by {SITE_NAME}.",
             og_image=f"images/{spec['id']}/{images[0]}",
             canonical=f"{BASE_URL}/specimens/{spec['id']}.html",
-            page_title=spec["name"], tagline=f"Catalog No. {spec['id']}",
+            page_title=spec["name"], tagline=f"Collected in {spec['location']}",
             content_html=content,
             extra_body=extra_body,
         )
@@ -406,7 +402,6 @@ def build_index(data):
     <div class="card-body">
       <h3>{esc(cat['label'])}</h3>
       <p class="location">{esc(tile_copy.get(cat_id, cat['tagline']))}</p>
-      <span class="button secondary" style="pointer-events:none;">View Collection</span>
     </div>
   </div>''')
 
@@ -417,55 +412,29 @@ def build_index(data):
     <div class="card-body">
       <h3>Pet Memorials</h3>
       <p class="location">A lasting piece made from stone, for a companion who mattered.</p>
-      <span class="button secondary" style="pointer-events:none;">Learn More</span>
     </div>
   </div>''')
 
     grid_section = "<section class=\"grid\">\n" + "\n".join(tiles) + "\n</section>"
 
-    recent = [s for s in specimens if s.get("status") == "available"]
-    recent.sort(key=lambda s: s.get("date_added", ""), reverse=True)
-    recent = recent[:3]
+    # Only worth a separate "recently added" section once there's enough
+    # inventory that it isn't just repeating a category tile.
+    available = [s for s in specimens if s.get("status") == "available"]
     recent_section = ""
-    if recent:
+    if len(available) > 3:
+        recent = sorted(available, key=lambda s: s.get("date_added", ""), reverse=True)[:3]
         cards = "\n".join(render_card("", s, categories) for s in recent)
-        recent_section = f'''<section class="details" style="margin-top:60px;">
-  <span class="eyebrow">Recently Added</span>
-  <h2>New to the Collection</h2>
+        recent_section = f'''<section class="details" style="margin-top:50px;">
+  <h2>Recently Added</h2>
 </section>
-<section class="grid" style="margin-top:26px;">
+<section class="grid" style="margin-top:20px;">
 {cards}
 </section>'''
 
-    home_extra = read_content("home.html")
+    content = grid_section + ("\n\n" + recent_section if recent_section else "")
 
-    content = f'''{grid_section}
-
-{recent_section}
-
-<section class="details" style="margin-top:60px;">
-{home_extra}
-</section>''' if not recent_section else f'''{grid_section}
-
-{recent_section}
-
-{home_extra}'''
-
-    hero = f'''<section class="hero grain">
-  <div class="hero-photo"><img src="images/WT-0001/1.jpg" alt="" loading="eager"></div>
-  <div class="hero-inner">
-    <span class="eyebrow">Field-collected, one at a time</span>
-    <h2>Every stone was found before it was sold.</h2>
-    <p>Raw specimens, cut cabochons, and custom pet memorials &mdash; gathered and shaped by hand, one trip at a time.</p>
-  </div>
-</section>'''
-
-    full_content = hero + "\n\n<div class=\"container\">\n" + content + "\n</div>"
-
-    # index.html uses a custom top-level layout (hero sits outside .container),
-    # so we assemble it directly rather than going through page().
     head = render_head("", f"{SITE_NAME}", DEFAULT_DESCRIPTION, "images/WT-0001/1.jpg", f"{BASE_URL}/index.html")
-    header = render_header("", None, "Hand-gathered stones from a wandering life across the American West.", home=True)
+    header = render_header("", None, "Stones collected by hand across the American West.", home=True)
     nav = render_nav("", "index.html")
     footer = render_footer("")
     html_out = f'''<!DOCTYPE html>
@@ -480,7 +449,6 @@ def build_index(data):
 {nav}
 
 <main>
-{hero}
   <div class="container">
 {content}
   </div>
